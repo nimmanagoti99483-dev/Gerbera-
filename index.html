@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerbera Events - Upload</title>
+  <style>
+    :root {
+      --bg: #070b08;
+      --card: #111913;
+      --border: #223526;
+      --green: #15803d;
+      --green-bright: #22c55e;
+      --text: #f3f7f4;
+      --muted: #9fb0a3;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #0d5c16;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+    }
+    h1 { font-size: 17px; margin: 0; }
+    .sub { font-size: 12px; color: var(--muted); }
+
+    .dropzone {
+      border: 2px dashed #2f5237;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      background: #0b120d;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover { border-color: var(--green-bright); }
+    .preview-img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0a100c;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .extra-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+    .extra-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-bright); color: #061108; }
+    .btn-small {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #17241a;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #86efac;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="logo-badge">G</div>
+      <div>
+        <h1>Gerbera Events Upload</h1>
+        <div class="sub">అడ్మిన్ ఆమోదం తర్వాత గ్యాలరీలో కనిపిస్తుంది</div>
+      </div>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*" hidden />
+    <div class="dropzone" id="dropzone">
+      <div style="font-size:14px;font-weight:600;">గ్యాలరీ నుండి ఫోటో ఎంచుకోండి</div>
+      <div class="sub">JPG, PNG, WEBP • Tap to select</div>
+    </div>
+    <img id="preview" class="preview-img" alt="Preview" />
+
+    <div class="grid-2">
+      <div class="field">
+        <label>ఫోల్డర్ / కేటగిరీ</label>
+        <select id="folder">
+          <option>మండపం</option>
+          <option>బర్త్‌డే</option>
+          <option>హాల్దీ</option>
+          <option>ఎంగేజ్‌మెంట్</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>డెకరేషన్ రకం</label>
+        <select id="decorType">
+          <option value="flower">ఫ్లవర్ డెకరేషన్</option>
+          <option value="balloon">బెలూన్ డెకరేషన్</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>హైట్ (Feet)</label>
+        <input type="number" id="heightFt" placeholder="ఉదా: 12" />
+      </div>
+      <div class="field">
+        <label>వెడల్పు (Feet)</label>
+        <input type="number" id="widthFt" placeholder="ఉదా: 20" />
+      </div>
+    </div>
+
+    <div class="field" id="specField">
+      <label id="specLabel">ఫ్లవర్స్ (Original/Plastic) & పేర్లు</label>
+      <input type="text" id="specValue" placeholder="ఉదా: Original - Rose, Jasmine" />
+    </div>
+
+    <div class="extra-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:12px;color:var(--muted);">అదనపు వివరాలు (Admin Fields)</span>
+        <button type="button" class="btn-small" id="addFieldBtn">+ Field</button>
+      </div>
+      <div id="extraFields"></div>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="submitBtn">Admin Approval కు పంపు</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const preview = document.getElementById('preview');
+    const decorType = document.getElementById('decorType');
+    const specLabel = document.getElementById('specLabel');
+    const specValue = document.getElementById('specValue');
+    const extraFields = document.getElementById('extraFields');
+    const addFieldBtn = document.getElementById('addFieldBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('status');
+
+    let selectedFileData = null;
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        selectedFileData = reader.result;
+        preview.src = selectedFileData;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    decorType.addEventListener('change', () => {
+      if (decorType.value === 'balloon') {
+        specLabel.textContent = 'బెలూన్ పేర్లు, బొమ్మలు & ధర్మకోల్ సైజ్';
+        specValue.placeholder = 'ఉదా: Chrome Gold, 4 dolls, 6ft thermocol';
+      } else {
+        specLabel.textContent = 'ఫ్లవర్స్ (Original/Plastic) & పేర్లు';
+        specValue.placeholder = 'ఉదా: Original - Rose, Jasmine';
+      }
+    });
+
+    addFieldBtn.addEventListener('click', () => {
+      const row = document.createElement('div');
+      row.className = 'extra-row';
+      row.innerHTML = `
+        <input type="text" placeholder="ఫీల్డ్ పేరు" class="extra-key" />
+        <input type="text" placeholder="విలువ" class="extra-val" />
+        <button type="button" class="btn-small" onclick="this.parentElement.remove()">✕</button>
+      `;
+      extraFields.appendChild(row);
+    });
+
+    submitBtn.addEventListener('click', () => {
+      if (!selectedFileData) {
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = 'ముందుగా గ్యాలరీ నుండి ఒక ఫోటో ఎంచుకోండి.';
+        return;
+      }
+      const extras = [...extraFields.querySelectorAll('.extra-row')].map(r => ({
+        key: r.querySelector('.extra-key').value.trim(),
+        val: r.querySelector('.extra-val').value.trim()
+      })).filter(x => x.key || x.val);
+
+      const pending = JSON.parse(localStorage.getItem('gerbera_pending_uploads') || '[]');
+      pending.unshift({
+        id: Date.now(),
+        image: selectedFileData,
+        folder: document.getElementById('folder').value,
+        decorType: decorType.value,
+        heightFt: document.getElementById('heightFt').value,
+        widthFt: document.getElementById('widthFt').value,
+        spec: specValue.value,
+        extras,
+        status: 'pending'
+      });
+      localStorage.setItem('gerbera_pending_uploads', JSON.stringify(pending));
+
+      statusEl.style.color = '#86efac';
+      statusEl.textContent = 'సబ్మిట్ అయింది! Admin Approval Queue లో సేవ్ చేయబడింది.';
+    });
+  </script>
+</body>
+</html>
